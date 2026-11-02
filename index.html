@@ -1188,6 +1188,9 @@
         }
     }
 
+    // 須在首次 render（會呼叫 applyFilter）之前宣告，否則 TDZ 錯誤會中斷 API 同步
+    let activeCategory = '';
+
     // 啟動 GitHub 專案載入
     loadGitHubProjects();
 
@@ -1317,7 +1320,6 @@
     // ==============================
     // 篩選我的專案（卡片為動態產生，於輸入時即時比對）
     // ==============================
-    let activeCategory = '';
     function applyFilter() {
         const q = document.getElementById('project-filter').value.trim().toLowerCase();
         let shown = 0;
