@@ -1,5 +1,5 @@
 // 每次發布新版請修改 VERSION，瀏覽器偵測到 sw.js 變動才會通知使用者更新
-const VERSION = '2026-11-02-1';
+const VERSION = '2026-12-15-1';
 const CACHE_NAME = `cormort-site-${VERSION}`;
 const CORE_ASSETS = [
   './',
@@ -24,8 +24,9 @@ self.addEventListener('message', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
+    // 只刪自己的舊版：cormort.github.io 上的其他專案共用同一網域的快取空間
     caches.keys()
-      .then(keys => Promise.all(keys.map(k => k !== CACHE_NAME ? caches.delete(k) : null)))
+      .then(keys => Promise.all(keys.map(k => k.startsWith('cormort-site-') && k !== CACHE_NAME ? caches.delete(k) : null)))
       .then(() => self.clients.claim())
   );
 });
